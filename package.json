@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@angular-devkit/build-webpack": "^0.2002.0"
+  }
+}

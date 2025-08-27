@@ -29,6 +29,7 @@ export class AppComponent implements OnInit{
   request!:ReserveRoomRequest;
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
+  timeMessage!: string;
 
   getWelcome(): Observable<string> {
     return this.httpClient.get<string>(this.welcomeUrl,{responseType:'text' as 'json'});
@@ -38,6 +39,7 @@ export class AppComponent implements OnInit{
         checkin: new FormControl(' '),
         checkout: new FormControl(' ')
       });
+      this.fetchTimeConversion()
 
  //     this.rooms=ROOMS;
 
@@ -99,6 +101,29 @@ export class AppComponent implements OnInit{
 
        return this.httpClient.get(this.baseURL + '/room/reservation/v1?checkin='+ this.currentCheckInVal + '&checkout='+this.currentCheckOutVal, {responseType: 'json'});
     }
+  fetchTimeConversion() {
+    this.httpClient.get('http://localhost:8080/api/timezone', { responseType: 'text' }).subscribe(
+      (message: string) => {
+        let data =  JSON.parse(message);
+        const date = new Date(data.eastern);
+
+        const options: Intl.DateTimeFormatOptions = {
+          year: "numeric", month: "short", day: "numeric",
+          hour: "numeric", minute: "numeric", second: "numeric",
+          hour12: true
+        };
+
+        const eastern = new Date(data.eastern).toLocaleTimeString("en-US", options);
+        const mountain = new Date(data.mountain).toLocaleTimeString("en-US", options);
+        const utc = new Date(data.utc).toLocaleTimeString("en-US", options);
+
+        this.timeMessage = `Join us for an online live presentation held on ${date.toDateString()} at ${eastern} Eastern Time | ${mountain} Mountain Time | ${utc} UTC`;
+      },
+      (error) => {
+        console.error('Error fetching time conversion:', error);
+      }
+    );
+  }
 
 
   }

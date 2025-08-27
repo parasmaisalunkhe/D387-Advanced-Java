@@ -10,7 +10,7 @@ import java.util.Properties;
 import java.util.ResourceBundle;
 
 @Component
-public class DisplayMessage {
+public class DisplayWelcomeMessage {
     public String getWelcomeMessage(String filename) throws IOException {
         Properties properties=new Properties();
         InputStream stream = new ClassPathResource(filename).getInputStream();

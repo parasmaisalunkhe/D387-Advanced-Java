@@ -34,10 +34,8 @@ public class TimeZoneServiceImpl implements TimeZoneService {
         LocalDateTime localDateTime = LocalDateTime.now();
         ZonedDateTime zonedDateTime = localDateTime.atZone(zoneId);
 
-        // Add current date
         times.put("date", LocalDate.now());
 
-        // Add times for each timezone
         times.put("eastern", zonedDateTime.withZoneSameInstant(eastern).toLocalDateTime());
         times.put("mountain", zonedDateTime.withZoneSameInstant(mountain).toLocalDateTime());
         times.put("utc", zonedDateTime.withZoneSameInstant(utc).toLocalDateTime());
